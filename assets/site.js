@@ -25,7 +25,7 @@ const lessonGrid = document.querySelector("#lessonGrid");
 
 if (lessonGrid) {
   lessonGrid.innerHTML = lessons.map(([number, title, description, url]) => `
-    <a class="lesson-card" href="${url}">
+    <a class="lesson-card" href="https://github.com/PhuminDecOKnoi/MODERN-jQUERY-4-JavaScript-for-Interactive-Web-Development/blob/main/${url}README.md">
       <span>${number}</span>
       <h3>${title}</h3>
       <p>${description}</p>
@@ -38,6 +38,7 @@ const navLinks = document.querySelector(".nav-links");
 
 if (navToggle && navLinks) {
   navToggle.addEventListener("click", () => {
-    navLinks.classList.toggle("open");
+    const isOpen = navLinks.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded", String(isOpen));
   });
 }

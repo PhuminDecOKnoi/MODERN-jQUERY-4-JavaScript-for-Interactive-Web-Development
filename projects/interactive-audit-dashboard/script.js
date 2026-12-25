@@ -14,6 +14,10 @@ $(function () {
   // โหลดข้อมูลจำลองจากไฟล์ JSON
   $.getJSON("data.json")
     .done(function (data) {
+      if (!data || !Array.isArray(data.findings)) {
+        $resultSummary.text("Invalid dashboard data.");
+        return;
+      }
       findings = data.findings;
       renderDashboard(findings);
     })
@@ -72,6 +76,7 @@ $(function () {
     });
 
     renderDashboard(filtered);
+    renderEmptyDetail();
   }
 
   function renderDashboard(data) {

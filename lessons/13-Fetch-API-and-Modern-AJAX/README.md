@@ -267,3 +267,23 @@ This lesson should connect directly to Lesson 12. The recommended teaching flow 
 2. Rewrite the same feature with Fetch.
 3. Discuss migration and maintenance decisions.
 4. Emphasize that professional developers should understand both patterns.
+
+---
+
+## Technology Refresh v1.1.0 (2026-12-25)
+
+Fetch เป็น Web API ไม่ใช่ feature ของ ECMAScript 2026. ตรวจ HTTP status, parse error และ cancellation (`AbortController`); แยก empty state ออกจาก request failure.
+
+```js
+// ES2026: รวบรวมข้อมูลจาก asynchronous iterable เมื่อ runtime รองรับ
+async function collect(source) {
+  if (typeof Array.fromAsync === 'function') return Array.fromAsync(source);
+  const items = [];
+  for await (const value of source) items.push(value);
+  return items;
+}
+```
+
+Lab: ใช้ async generator และทดสอบผลเทียบทั้งสองวิธี. ตัวอย่างนี้ใช้กับ iterable ไม่ใช่ fallback ครบทุก overload ของ Array.fromAsync.
+
+References: [Technology baseline](../../docs/Technology-Baseline.md) · [jQuery 4.1.0 release](https://blog.jquery.com/2026/11/17/jquery-4-1-0-and-3-8-0-released-passing-the-torch/) · [ECMA-262](https://262.ecma-international.org/) · [HTML Living Standard](https://html.spec.whatwg.org/).

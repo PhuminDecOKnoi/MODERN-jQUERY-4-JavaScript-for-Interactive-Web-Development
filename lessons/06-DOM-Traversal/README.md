@@ -129,3 +129,11 @@ $(this).closest('.course-card').find('.panel').slideToggle();
 ## Summary
 
 DOM Traversal เป็นทักษะสำคัญของ jQuery เพราะช่วยให้โค้ดทำงานแบบ component-oriented มากขึ้น โดยเฉพาะงาน dashboard, form, table, card, menu และ interactive UI ที่ต้องตอบสนองต่อ element เฉพาะส่วน
+
+---
+
+## Technology Refresh v1.1.0 (2026-12-25)
+
+Native `Element.closest()` คืน element หรือ null ส่วน jQuery `.closest()` คืน collection; `.find()` เลือก descendants ไม่รวม element ต้นทาง. ใช้ `element.parentElement` เมื่อจำเป็น และตรวจ null. Lab: คลิก element ซ้อนในปุ่มแล้วหา card ที่ถูกต้อง.
+
+References: [Technology baseline](../../docs/Technology-Baseline.md) · [jQuery 4.1.0 release](https://blog.jquery.com/2026/11/17/jquery-4-1-0-and-3-8-0-released-passing-the-torch/) · [ECMA-262](https://262.ecma-international.org/) · [HTML Living Standard](https://html.spec.whatwg.org/).

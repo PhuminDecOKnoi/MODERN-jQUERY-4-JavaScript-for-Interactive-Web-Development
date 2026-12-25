@@ -200,3 +200,11 @@ This lesson should emphasize that jQuery is not the database layer. It is a clie
 ## Summary
 
 jQuery remains useful in PHP/MySQL systems because it can progressively enhance existing pages, handle AJAX, validate forms, and update the DOM without requiring a complete frontend framework.
+
+---
+
+## Technology Refresh v1.1.0 (2026-12-25)
+
+GitHub Pages เป็น static hosting ไม่รัน PHP/MySQL. ตัวอย่าง CRUD เป็น in-memory demo; backend จริงต้องใช้ HTTPS, PDO prepared statements, authentication/authorization, CSRF protection (cookie session), validation ฝั่ง server และเก็บ secrets นอก public directory. ใช้ jQuery 4.1.0 full build หรือ Fetch; ไม่ใส่ credentials ใน JavaScript. Lab: ออกแบบ status 201/400/403/409 โดยไม่ต้อง deploy backend.
+
+References: [Technology baseline](../../docs/Technology-Baseline.md) · [jQuery 4.1.0 release](https://blog.jquery.com/2026/11/17/jquery-4-1-0-and-3-8-0-released-passing-the-torch/) · [ECMA-262](https://262.ecma-international.org/) · [HTML Living Standard](https://html.spec.whatwg.org/).

@@ -194,3 +194,11 @@ Create a **Secure Interactive Audit Table** with:
 ## Key Takeaway
 
 > A professional jQuery developer does not only make UI work. A professional developer makes UI safe, maintainable, performant, and accessible.
+
+---
+
+## Technology Refresh v1.1.0 (2026-12-25)
+
+jQuery 4.1.0 แก้ ReDoS ใน selector แต่ไม่ทำให้ application ปลอดภัยโดยอัตโนมัติ. ใช้ `.text()`/`textContent` กับข้อมูลไม่เชื่อถือ; escape selector เฉพาะบริบท selector; ไม่แทรก raw HTML จาก API. CDN pinning และ SRI ใช้ hash จากผู้เผยแพร่เท่านั้น. Accessibility: label, semantic button, focus, status live region และ reduced motion. Performance: วัดก่อน optimize. ใช้ข้อมูลสมมติสำหรับ public GitHub Pages.
+
+References: [Technology baseline](../../docs/Technology-Baseline.md) · [jQuery 4.1.0 release](https://blog.jquery.com/2026/11/17/jquery-4-1-0-and-3-8-0-released-passing-the-torch/) · [ECMA-262](https://262.ecma-international.org/) · [HTML Living Standard](https://html.spec.whatwg.org/).

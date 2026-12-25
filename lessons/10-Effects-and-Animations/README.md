@@ -167,3 +167,18 @@ panel.classList.toggle("is-open");
 ## 12. Key Takeaway
 
 > jQuery Effects เหมาะกับ interaction แบบรวดเร็วและเข้าใจง่าย แต่หลักสูตรสมัยใหม่ต้องสอนให้ผู้เรียนเลือกใช้ animation อย่างมีเหตุผล โดยคำนึงถึง performance, accessibility และ user experience เสมอ
+
+---
+
+## Technology Refresh v1.1.0 (2026-12-25)
+
+ต้องใช้ full build ของ jQuery 4.1.0; slim ไม่มี effects. เคารพ `prefers-reduced-motion` และหยุด animation queue ด้วย `.stop(true, true)` ก่อนเริ่มใหม่เมื่อเหมาะสม.
+
+```js
+const duration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 180;
+$('#panel').stop(true, true).slideToggle(duration);
+```
+
+Lab: คลิกซ้ำเร็ว ๆ และเปิด reduced motion ใน DevTools.
+
+References: [Technology baseline](../../docs/Technology-Baseline.md) · [jQuery 4.1.0 release](https://blog.jquery.com/2026/11/17/jquery-4-1-0-and-3-8-0-released-passing-the-torch/) · [ECMA-262](https://262.ecma-international.org/) · [HTML Living Standard](https://html.spec.whatwg.org/).

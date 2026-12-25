@@ -10,7 +10,7 @@ $(function () {
   // ฟังก์ชันช่วยแสดง error ของแต่ละ field
   function setInvalid($field, errorSelector, message) {
     // เพิ่ม class is-invalid เพื่อเปลี่ยนกรอบ input เป็นสีแดง
-    $field.addClass("is-invalid").removeClass("is-valid");
+    $field.addClass("is-invalid").removeClass("is-valid").attr("aria-invalid", "true");
 
     // ใช้ .text() เพื่อแสดงข้อความแบบปลอดภัย ไม่ตีความเป็น HTML
     $(errorSelector).text(message);
@@ -19,7 +19,7 @@ $(function () {
   // ฟังก์ชันช่วยแสดงสถานะถูกต้องของ field
   function setValid($field, errorSelector) {
     // เพิ่ม class is-valid และลบ class is-invalid
-    $field.addClass("is-valid").removeClass("is-invalid");
+    $field.addClass("is-valid").removeClass("is-invalid").removeAttr("aria-invalid");
 
     // ล้างข้อความ error
     $(errorSelector).text("");
@@ -74,15 +74,16 @@ $(function () {
 
     // ตรวจ consent checkbox
     if (!consent) {
-      $("#consentError").text("กรุณายืนยันข้อมูลก่อนดำเนินการ");
+      setInvalid($("#consent"), "#consentError", "กรุณายืนยันข้อมูลก่อนดำเนินการ");
       isFormValid = false;
     } else {
-      $("#consentError").text("");
+      setValid($("#consent"), "#consentError");
     }
 
     // ถ้าฟอร์มไม่ผ่าน ให้หยุดทำงาน และ focus field แรกที่ผิด
     if (!isFormValid) {
-      $(".is-invalid").first().focus();
+      $("#previewCard").stop(true, true).hide().prop("hidden", true);
+      $form.find(".is-invalid").first().trigger("focus");
       return;
     }
 
@@ -99,9 +100,9 @@ $(function () {
   $form.on("reset", function () {
     // หน่วงเวลาเล็กน้อยเพื่อให้ Browser reset ค่าในฟอร์มก่อน
     setTimeout(function () {
-      $("input, select").removeClass("is-valid is-invalid");
+      $form.find("input, select").removeClass("is-valid is-invalid").removeAttr("aria-invalid");
       $(".error-message").text("");
-      $("#previewCard").prop("hidden", true);
+      $("#previewCard").stop(true, true).hide().prop("hidden", true);
     }, 0);
   });
 

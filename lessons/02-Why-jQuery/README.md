@@ -127,7 +127,7 @@ Modern JavaScript can now handle many tasks that previously required jQuery.
   <p id="message">Waiting...</p>
 
   <!-- โหลด jQuery ก่อน script ของเรา -->
-  <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+  <script src="https://code.jquery.com/jquery-4.1.0.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
@@ -300,3 +300,17 @@ Learners should understand:
 - jQuery is useful for legacy and practical web systems,
 - modern JavaScript can replace many jQuery tasks,
 - professional developers should understand both.
+
+---
+
+## Technology Refresh v1.1.0 (2026-12-25)
+
+ใช้ jQuery 4.1.0 full build สำหรับบทเรียน AJAX และ Effects; ไม่ใช้ slim build ในตัวอย่างเหล่านั้น ตรวจ runtime ด้วย `jQuery.fn.jquery`.
+
+```html
+<script src="https://code.jquery.com/jquery-4.1.0.min.js"></script>
+```
+
+สำหรับ npm: `npm install --save-exact jquery@4.1.0`. ใช้ version pinning และ SRI ที่ตรงกับไฟล์ CDN จากผู้เผยแพร่เมื่อใช้งานจริง.
+
+References: [Technology baseline](../../docs/Technology-Baseline.md) · [jQuery 4.1.0 release](https://blog.jquery.com/2026/11/17/jquery-4-1-0-and-3-8-0-released-passing-the-torch/) · [ECMA-262](https://262.ecma-international.org/) · [HTML Living Standard](https://html.spec.whatwg.org/).

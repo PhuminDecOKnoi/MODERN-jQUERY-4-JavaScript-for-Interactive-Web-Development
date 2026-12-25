@@ -1,0 +1,131 @@
+import { test, expect } from '@playwright/test';
+const errors = new WeakMap();
+test.beforeEach(async ({page}) => {
+  errors.set(page, []);
+  page.on('pageerror', error => errors.get(page).push(error.message));
+});
+test.afterEach(async ({page}) => {
+  expect(errors.get(page), 'Uncaught browser errors').toEqual([]);
+});
+async function demo(page, path) {
+  await page.goto(path);
+  await expect.poll(() => page.evaluate(() => window.jQuery?.fn.jquery)).toBe('4.1.0');
+  expect(await page.evaluate(() => [typeof jQuery.ajax, typeof jQuery.fn.fadeIn])).toEqual(['function', 'function']);
+}
+test('landing page and mobile navigation', async ({page}) => {
+  await page.goto('/');
+  const cards = page.locator('#lessonGrid .lesson-card');
+  await expect(cards).toHaveCount(20);
+  await expect(cards.first()).toHaveAttribute('href', /\/blob\/main\/lessons\/01-JavaScript-Fundamentals\/README\.md$/);
+  await expect(cards.last()).toHaveAttribute('href', /\/blob\/main\/lessons\/20-Capstone-Interactive-Audit-HR-Dashboard\/README\.md$/);
+  await page.setViewportSize({width: 390, height: 844});
+  const toggle = page.locator('.nav-toggle');
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-expanded','true');
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-expanded','false');
+});
+test('basic DOM change, add and clear', async ({page}) => {
+  await demo(page,'/examples/01-basic-dom/');
+  await page.locator('#changeTitleButton').click();
+  await expect(page.locator('#course-title')).toContainText('Vanilla JavaScript Mapping');
+  const items = page.locator('#module-list li');
+  const initial = await items.count();
+  await page.locator('#addModuleButton').click();
+  await expect(items).toHaveCount(initial + 1);
+  await page.locator('#clearModulesButton').click();
+  await expect(items).toHaveCount(0);
+});
+test('events and effects', async ({page}) => {
+  await demo(page,'/examples/02-events-lab/');
+  await page.locator('#themeToggle').click();
+  await expect(page.locator('body')).toHaveClass(/dark-mode/);
+  const card = page.locator('.course-card').first();
+  await card.locator('h2').click();
+  await expect(card).toHaveClass(/is-selected/);
+  await card.locator('.toggle-card').click();
+  await expect(page.locator('#statusText')).toContainText('Toggled details:');
+});
+test('form invalid, valid, reset', async ({page}) => {
+  await demo(page,'/examples/03-form-validation/');
+  const submit = page.locator('#employeeForm button[type=submit]');
+  await submit.click();
+  await expect(page.locator('#fullName')).toHaveAttribute('aria-invalid','true');
+  await expect(page.locator('#fullName')).toBeFocused();
+  await page.locator('#fullName').fill('<b>Demo</b>');
+  await page.locator('#email').fill('demo@example.com');
+  await page.locator('#department').selectOption('HR');
+  await submit.click();
+  await expect(page.locator('#consent')).toBeFocused();
+  await page.locator('#consent').check();
+  await submit.click();
+  await expect(page.locator('#previewCard')).toBeVisible();
+  await expect(page.locator('#previewName')).toHaveText('<b>Demo</b>');
+  await expect(page.locator('#previewName b')).toHaveCount(0);
+  await page.locator('#email').fill('invalid');
+  await submit.click();
+  await expect(page.locator('#previewCard')).toBeHidden();
+  await page.locator('#employeeForm button[type=reset]').click();
+  await expect(page.locator('#fullName')).toHaveValue('');
+  await expect(page.locator('#email')).not.toHaveAttribute('aria-invalid','true');
+});
+test('ajax load and filter; malformed schema; HTTP error', async ({page}) => {
+  await demo(page,'/examples/04-ajax-json-dashboard/');
+  await page.locator('#loadButton').click();
+  await expect(page.locator('#totalFindings')).toHaveText('6');
+  await expect(page.locator('#findingTableBody tr')).toHaveCount(6);
+  await page.locator('#severityFilter').selectOption('high');
+  await expect(page.locator('#findingTableBody tr')).toHaveCount(2);
+  await expect(page.locator('#totalFindings')).toHaveText('6');
+  await page.route('**/data.json', r => r.fulfill({json:{success:true,data:null}}));
+  await page.locator('#loadButton').click();
+  await expect(page.locator('#statusMessage')).toContainText('Invalid API response');
+  await expect(page.locator('#totalFindings')).toHaveText('0');
+  await page.unroute('**/data.json');
+  await page.route('**/data.json', r => r.fulfill({status:500,body:'error'}));
+  await page.locator('#loadButton').click();
+  await expect(page.locator('#statusMessage')).toContainText('Cannot load data');
+});
+test('CRUD add duplicate toggle delete, numeric ID and safe text', async ({page}) => {
+  await demo(page,'/examples/05-php-style-crud-mockup/');
+  await expect(page.locator('#totalEmployees')).toHaveText('4');
+  const fill = async () => {
+    await page.locator('#employeeId').fill('123');
+    await page.locator('#fullName').fill('<img src=x onerror=alert(1)>');
+    await page.locator('#department').selectOption('HR');
+    await page.locator('#status').selectOption('Active');
+  };
+  const submit = page.locator('#employeeForm button[type=submit]');
+  await fill(); await submit.click();
+  await expect(page.locator('#totalEmployees')).toHaveText('5');
+  const row = page.locator('#employeeTable tr').filter({has:page.getByRole('cell',{name:'123',exact:true})});
+  await expect(row).toHaveCount(1);
+  await expect(row).toContainText('<img src=x onerror=alert(1)>');
+  await expect(row.locator('img')).toHaveCount(0);
+  await fill(); await submit.click();
+  await expect(page.locator('#formMessage')).toContainText('already exists');
+  await row.locator('[data-action=toggle]').click();
+  await expect(row).toContainText('Inactive');
+  await row.locator('[data-action=delete]').click();
+  await expect(page.locator('#totalEmployees')).toHaveText('4');
+  await expect(row).toHaveCount(0);
+});
+test('capstone KPI, filters, reset, detail and failure', async ({page}) => {
+  await demo(page,'/projects/interactive-audit-dashboard/');
+  await expect(page.locator('#totalCount')).toHaveText('5');
+  await expect(page.locator('#highRiskCount')).toHaveText('2');
+  await page.locator('#statusFilter').selectOption('Open');
+  await page.locator('#riskFilter').selectOption('High');
+  await expect(page.locator('#totalCount')).toHaveText('1');
+  await page.locator('.btn-view').click();
+  await expect(page.locator('#detailBox')).toContainText('F-001');
+  await page.locator('#searchInput').fill('no-match-fixture');
+  await expect(page.locator('#totalCount')).toHaveText('0');
+  await expect(page.locator('#detailBox')).toContainText('No finding selected');
+  await expect(page.locator('#findingTableBody')).toContainText('No findings match');
+  await page.locator('#resetButton').click();
+  await expect(page.locator('#totalCount')).toHaveText('5');
+  await page.route('**/data.json', r => r.fulfill({status:500,body:'error'}));
+  await page.reload();
+  await expect(page.locator('#resultSummary')).toContainText('Unable to load');
+});

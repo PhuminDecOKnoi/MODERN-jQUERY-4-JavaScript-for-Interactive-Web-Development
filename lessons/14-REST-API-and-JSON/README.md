@@ -274,3 +274,23 @@ This lesson prepares learners for real projects in later modules. It should be c
 - Audit and HR data systems
 
 The recommended teaching emphasis is API thinking, not only syntax.
+
+---
+
+## Technology Refresh v1.1.0 (2026-12-25)
+
+JSON เป็นรูปแบบข้อมูล ไม่ใช่ JavaScript object ที่ executable. ES2026 เพิ่ม source-text context ใน JSON.parse reviver และ JSON.rawJSON สำหรับ primitive serialization; อย่าใช้เพื่อข้าม validation. ตัวอย่าง ID จำนวนเต็มที่เกิน safe integer:
+
+```js
+const payload = '{"id":9007199254740993}';
+const record = JSON.parse(payload, (key, value, context) => {
+  // ใช้ข้อความต้นฉบับเมื่อ runtime รองรับ
+  if (key === 'id' && context?.source) return BigInt(context.source);
+  return value;
+});
+console.log(record.id);
+```
+
+หาก API ต้องรักษาเลขประจำตัวให้แม่นยำข้าม browser ให้ส่ง ID เป็น string ตั้งแต่ server; อย่า stringify BigInt โดยตรง. Lab: ทดสอบ malformed JSON และ schema ที่ไม่ตรง.
+
+References: [Technology baseline](../../docs/Technology-Baseline.md) · [jQuery 4.1.0 release](https://blog.jquery.com/2026/11/17/jquery-4-1-0-and-3-8-0-released-passing-the-torch/) · [ECMA-262](https://262.ecma-international.org/) · [HTML Living Standard](https://html.spec.whatwg.org/).

@@ -148,3 +148,11 @@ $('#result').text(userInput);
 ## Summary
 
 บทนี้เป็นพื้นฐานสำคัญของการทำงานกับข้อมูลในหน้าเว็บ โดยเฉพาะ form, preview, dynamic status และ UI state management การเลือกใช้ method ให้ถูกต้องช่วยให้โค้ดปลอดภัย อ่านง่าย และลด bug ได้มาก
+
+---
+
+## Technology Refresh v1.1.0 (2026-12-25)
+
+ใน jQuery 4.x การตั้ง `.attr(name, false)` สำหรับ attribute ที่ไม่ใช่ ARIA จะลบ attribute; ARIA false ยังเป็น string เพื่อคงความหมาย. ใช้ `.prop('checked', false)` สำหรับสถานะ checkbox. HTML Living Standard แยก boolean attributes ที่ดูจากการมีอยู่ ไม่ใช่ข้อความ 'false'. หลีกเลี่ยง `.html()` กับข้อมูลไม่เชื่อถือ.
+
+References: [Technology baseline](../../docs/Technology-Baseline.md) · [jQuery 4.1.0 release](https://blog.jquery.com/2026/11/17/jquery-4-1-0-and-3-8-0-released-passing-the-torch/) · [ECMA-262](https://262.ecma-international.org/) · [HTML Living Standard](https://html.spec.whatwg.org/).

@@ -28,8 +28,10 @@ function loadDashboardData() {
     dataType: 'json',       // บอก jQuery ว่าต้องการข้อมูล JSON
     success: function (response) {
       // ตรวจสอบ response structure ตามรูปแบบที่ออกแบบไว้
-      if (!response.success) {
-        setStatus(response.message || 'API returned unsuccessful response.');
+      if (!response || response.success !== true || !Array.isArray(response.data)) {
+        latestFindings = [];
+        renderDashboard([], 'all');
+        setStatus(response?.message && response.success !== true ? response.message : 'Invalid API response.');
         return;
       }
 
@@ -43,7 +45,9 @@ function loadDashboardData() {
     },
     error: function (xhr, status, error) {
       // แสดงข้อความเมื่อโหลดไฟล์หรือ API ไม่สำเร็จ
-      setStatus(`Cannot load data: ${error}`);
+      latestFindings = [];
+      renderDashboard([], "all");
+      setStatus(`Cannot load data: ${error || status}`);
     }
   });
 }

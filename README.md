@@ -1,9 +1,20 @@
 # MODERN jQUERY 4 & JavaScript for Interactive Web Development
 
+## Technology baseline — v1.1.0 (review candidate)
+
+| Layer | Target |
+|---|---|
+| jQuery | 4.1.0 (full build; pinned CDN) |
+| JavaScript | ECMAScript 2026 / ECMA-262, 17th edition; feature detection for newer APIs |
+| HTML | WHATWG HTML Living Standard (`<!doctype html>`) |
+| DOM / Fetch | Browser Web APIs, separate from ECMA-262 |
+
+See [Technology Baseline](docs/Technology-Baseline.md) and [Regression Testing](docs/Regression-Testing.md). Existing 20 lessons and 6 interactive demos are retained. GitHub Pages remains static hosting; PHP/MySQL exercises require a separate backend. Release candidate: merge only after review and regression verification.
+
 ![MIT License](https://img.shields.io/badge/License-MIT-green.svg)
-![jQuery](https://img.shields.io/badge/jQuery-4.x-blue.svg)
-![JavaScript](https://img.shields.io/badge/JavaScript-Modern-yellow.svg)
-![HTML5](https://img.shields.io/badge/HTML5-Ready-orange.svg)
+![jQuery](https://img.shields.io/badge/jQuery-4.1.0-blue.svg)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES2026-yellow.svg)
+![HTML Living Standard](https://img.shields.io/badge/HTML-Living%20Standard-orange.svg)
 ![CSS3](https://img.shields.io/badge/CSS3-Responsive-1572B6.svg)
 ![Course](https://img.shields.io/badge/Course-20%20Modules-purple.svg)
 ![Language](https://img.shields.io/badge/Language-Thai%20%2B%20English-red.svg)

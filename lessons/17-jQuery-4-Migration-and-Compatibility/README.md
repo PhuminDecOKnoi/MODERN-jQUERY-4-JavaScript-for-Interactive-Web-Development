@@ -184,3 +184,11 @@ This lesson links programming with software governance. Learners should understa
 ## Summary
 
 jQuery 4 migration should be performed systematically. Good migration practice combines code refactoring, plugin review, security checks, UI testing, and documentation.
+
+---
+
+## Technology Refresh v1.1.0 (2026-12-25)
+
+Target: jQuery 4.1.0 (17 November 2026); jQuery 3.8.0 เป็นรุ่นส่งท้ายสาย 3.x ที่เหลือเฉพาะ critical fixes. แยก 3.x → 4.x migration (ตรวจ removed APIs) ออกจาก 4.0.0 → 4.1.0 minor upgrade (ตรวจ regression, security, selector and AJAX behavior). `.trim` utility → `String(value).trim()` เมื่อ semantics ตรง; `$.isArray` → `Array.isArray`; `$.parseJSON` → `JSON.parse`. ตรวจ `$.fn` plugin และ `$.expr.pseudos`; ไม่ใช้ prototype push/sort/splice ของ jQuery collection. อ่าน [official upgrade guide](https://jquery.com/upgrade-guide/4.0/) และใช้ Migrate เฉพาะเมื่อเหมาะกับรุ่น migration. Rollback: restore pinned dependency and revert review commit.
+
+References: [Technology baseline](../../docs/Technology-Baseline.md) · [jQuery 4.1.0 release](https://blog.jquery.com/2026/11/17/jquery-4-1-0-and-3-8-0-released-passing-the-torch/) · [ECMA-262](https://262.ecma-international.org/) · [HTML Living Standard](https://html.spec.whatwg.org/).

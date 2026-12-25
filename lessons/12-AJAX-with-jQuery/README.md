@@ -216,3 +216,22 @@ This lesson should be taught by demonstrating the same feature twice:
 2. Modern `fetch()` version
 
 The goal is not to claim jQuery is always better, but to help learners understand existing code and modern alternatives professionally.
+
+---
+
+## Technology Refresh v1.1.0 (2026-12-25)
+
+jQuery 4.1.0 full build เพิ่ม `jqXHR.responseURL` เมื่อ transport รองรับ; ค่าอาจเป็น undefined. อย่าใช้ URL นี้เพื่ออนุญาตสิทธิ์.
+
+```js
+$.ajax({url: 'data.json', dataType: 'json', timeout: 10000})
+  .done((data, status, xhr) => {
+    // URL สุดท้ายหลัง redirect (ถ้า transport รายงานได้)
+    console.log(xhr.responseURL ?? '(not reported)');
+  })
+  .fail((xhr, status) => console.error(status, xhr.status));
+```
+
+สำหรับ custom AJAX transports มีรูปแบบ completion callback ที่รับ object เพิ่มขึ้นใน 4.1.0. jqXHR เป็น thenable ไม่ใช่ native Promise ที่มี semantics เหมือนกันทุกกรณี. Lab: 200, 404, malformed JSON, timeout.
+
+References: [Technology baseline](../../docs/Technology-Baseline.md) · [jQuery 4.1.0 release](https://blog.jquery.com/2026/11/17/jquery-4-1-0-and-3-8-0-released-passing-the-torch/) · [ECMA-262](https://262.ecma-international.org/) · [HTML Living Standard](https://html.spec.whatwg.org/).

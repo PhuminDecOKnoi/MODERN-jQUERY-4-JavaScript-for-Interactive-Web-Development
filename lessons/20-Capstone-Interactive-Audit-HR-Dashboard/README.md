@@ -181,3 +181,11 @@ Learners must submit:
 ## Key Takeaway
 
 > The capstone transforms jQuery from isolated syntax into a real interactive web application pattern. This is the bridge from lesson-based learning to professional dashboard development.
+
+---
+
+## Technology Refresh v1.1.0 (2026-12-25)
+
+Capstone runtime: jQuery 4.1.0 full build + browser JavaScript + HTML Living Standard; ES2026 เป็น reference baseline ไม่บังคับใช้ API ใหม่ที่ยังไม่รองรับ. ใช้ข้อมูล JSON จำลองเท่านั้น. Regression: initial load, KPI ตาม filter, search, status/risk combination, reset, detail, empty/error states และข้อมูล HTML-like ที่ต้องแสดงเป็น text. [Open project](../../projects/interactive-audit-dashboard/) · [Regression guide](../../docs/Regression-Testing.md).
+
+References: [Technology baseline](../../docs/Technology-Baseline.md) · [jQuery 4.1.0 release](https://blog.jquery.com/2026/11/17/jquery-4-1-0-and-3-8-0-released-passing-the-torch/) · [ECMA-262](https://262.ecma-international.org/) · [HTML Living Standard](https://html.spec.whatwg.org/).

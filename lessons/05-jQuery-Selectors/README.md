@@ -226,3 +226,11 @@ dashboard.attr("aria-live", "polite");
 ## Teaching Notes
 
 บทนี้เป็นฐานสำคัญของ jQuery ทั้งหมด เพราะ jQuery เริ่มจากการเลือก element ก่อนเสมอ ผู้สอนควรย้ำว่า selector ที่ดีต้องไม่ใช่แค่ทำงานได้ แต่ต้องอ่านง่าย maintain ง่าย และไม่เปราะเมื่อโครงสร้าง HTML เปลี่ยน
+
+---
+
+## Technology Refresh v1.1.0 (2026-12-25)
+
+4.1.0 แก้ปัญหา ReDoS ในการจับ identifier และปรับ selector engine. หลีกเลี่ยงการประกอบ selector จาก input โดยตรง; ใช้ `CSS.escape(id)` หรือ `$.escapeSelector(id)` สำหรับ identifier เช่น `$('#' + $.escapeSelector(id))`. ไม่ใช่วิธี sanitize HTML. Lab: ทดสอบ id ที่มี `:` และ selector ที่ไม่พบผล.
+
+References: [Technology baseline](../../docs/Technology-Baseline.md) · [jQuery 4.1.0 release](https://blog.jquery.com/2026/11/17/jquery-4-1-0-and-3-8-0-released-passing-the-torch/) · [ECMA-262](https://262.ecma-international.org/) · [HTML Living Standard](https://html.spec.whatwg.org/).
