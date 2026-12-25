@@ -153,3 +153,11 @@ todoList.addEventListener("click", function (event) {
 ## 11. Key Takeaway
 
 > Event Handling คือหัวใจของ Interactive Web Development ส่วน Event Delegation คือเทคนิคสำคัญที่ทำให้ jQuery เหมาะกับหน้าเว็บที่มี Dynamic Content และ Real-world Dashboard
+
+---
+
+## Technology Refresh v1.1.0 (2026-12-25)
+
+ใช้ delegated `.on('click.course', '.delete-btn', handler)` และ `.off('.course')` เพื่อ cleanup เฉพาะ namespace. ใน vanilla ใช้ `event.target.closest()` และตรวจ parent.contains(target) พร้อม guard ว่า target เป็น Element. ทดสอบ child ที่เพิ่มหลัง bind และการคลิก icon ซ้อนในปุ่ม.
+
+References: [Technology baseline](../../docs/Technology-Baseline.md) · [jQuery 4.1.0 release](https://blog.jquery.com/2026/11/17/jquery-4-1-0-and-3-8-0-released-passing-the-torch/) · [ECMA-262](https://262.ecma-international.org/) · [HTML Living Standard](https://html.spec.whatwg.org/).

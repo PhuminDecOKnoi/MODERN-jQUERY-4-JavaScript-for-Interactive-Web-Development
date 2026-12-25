@@ -147,3 +147,11 @@ $('#box').addClass('is-error');
 ## Summary
 
 CSS and Class Manipulation เป็นหัวใจของ interactive UI เพราะช่วยให้ JavaScript รับผิดชอบ logic ส่วน CSS รับผิดชอบ visual presentation ทำให้โค้ดแยกหน้าที่ชัดเจน ดูแลรักษาง่าย และเหมาะกับงานจริงระดับ dashboard หรือ web application
+
+---
+
+## Technology Refresh v1.1.0 (2026-12-25)
+
+ใช้ CSS class เป็นแหล่งสถานะภาพและ sync `aria-expanded` สำหรับปุ่ม disclosure. `classList.toggle('active', condition)` เทียบกับ `.toggleClass('active', condition)` บน collection. อย่าใช้ `.toggleClass()` แบบไม่มี argument (ถูกถอดใน 4.x). ทดสอบ focus และ contrast.
+
+References: [Technology baseline](../../docs/Technology-Baseline.md) · [jQuery 4.1.0 release](https://blog.jquery.com/2026/11/17/jquery-4-1-0-and-3-8-0-released-passing-the-torch/) · [ECMA-262](https://262.ecma-international.org/) · [HTML Living Standard](https://html.spec.whatwg.org/).

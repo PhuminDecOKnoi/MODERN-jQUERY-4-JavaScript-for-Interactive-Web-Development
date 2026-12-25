@@ -269,3 +269,23 @@ Learners should now understand:
 - DOM selection,
 - events,
 - basic relationship between JavaScript and jQuery.
+
+---
+
+## Technology Refresh v1.1.0 (2026-12-25)
+
+ECMAScript 2026 คือมาตรฐานภาษา ECMA-262 ฉบับที่ 17 ไม่ใช่ชื่อเวอร์ชันของ DOM หรือ Fetch API และไม่รับประกันว่า browser ทุกตัวรองรับ API ใหม่ทั้งหมด
+
+```js
+// ES2026: รวมตัวเลขที่มีขนาดต่างกันโดยลดความคลาดเคลื่อน
+const values = [1e20, 1, -1e20];
+if (typeof Math.sumPrecise === 'function') {
+  console.log(Math.sumPrecise(values)); // 1
+} else {
+  console.log('Math.sumPrecise is not supported in this runtime');
+}
+```
+
+Lab: เปรียบเทียบกับ `values.reduce((a, b) => a + b, 0)` ซึ่งได้ 0 ในตัวอย่างนี้ และอธิบายว่าการใช้ reduce ไม่ใช่ fallback ที่เทียบเท่าด้าน precision.
+
+References: [Technology baseline](../../docs/Technology-Baseline.md) · [jQuery 4.1.0 release](https://blog.jquery.com/2026/11/17/jquery-4-1-0-and-3-8-0-released-passing-the-torch/) · [ECMA-262](https://262.ecma-international.org/) · [HTML Living Standard](https://html.spec.whatwg.org/).

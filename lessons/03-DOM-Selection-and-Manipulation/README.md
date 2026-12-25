@@ -198,3 +198,11 @@ document.querySelector("#lesson-list").append(newItem);
 ## Teaching Notes
 
 บทนี้ควรสอนให้ผู้เรียนเข้าใจว่า jQuery ไม่ได้ทำงานแทน JavaScript แบบลึกลับ แต่เป็น wrapper ที่ทำให้ DOM API เขียนสั้นและอ่านง่ายขึ้น โดยต้องสอนเปรียบเทียบกับ `document.querySelector()` และ `classList` เสมอ
+
+---
+
+## Technology Refresh v1.1.0 (2026-12-25)
+
+DOM เป็น Web API แยกจาก ECMAScript; HTML ใช้ WHATWG Living Standard และ `<!doctype html>` ตามเดิม. ใช้ `textContent` หรือ `.text()` กับข้อมูลภายนอก, `createElement` เพื่อสร้างโครงสร้าง. `querySelector()` คืน element แรกหรือ null ขณะที่ `$()` คืน collection (อาจว่าง). Lab: ทดสอบ selector ไม่พบและชื่อที่มี `<`.
+
+References: [Technology baseline](../../docs/Technology-Baseline.md) · [jQuery 4.1.0 release](https://blog.jquery.com/2026/11/17/jquery-4-1-0-and-3-8-0-released-passing-the-torch/) · [ECMA-262](https://262.ecma-international.org/) · [HTML Living Standard](https://html.spec.whatwg.org/).

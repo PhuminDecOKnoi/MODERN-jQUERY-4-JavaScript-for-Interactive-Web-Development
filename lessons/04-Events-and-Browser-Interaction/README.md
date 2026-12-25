@@ -220,3 +220,11 @@ $("#taskList").on("click", ".delete-task", function () {
 ## Teaching Notes
 
 บทนี้เป็นจุดเปลี่ยนจากเว็บ static ไปสู่เว็บ interactive ผู้สอนควรเน้นว่า jQuery event system ช่วยลดความซับซ้อนของ browser interaction แต่ผู้เรียนต้องเข้าใจ event object และ event delegation อย่างแท้จริง
+
+---
+
+## Technology Refresh v1.1.0 (2026-12-25)
+
+ใช้ `.on()` แทน event shorthand ที่เลิกแนะนำ; `event.target` คือจุดเริ่มเหตุการณ์ ส่วน `currentTarget` คือ element ที่ handler กำลังประมวลผล. ใช้ `<button type="button">` เพื่อรองรับ keyboard โดยธรรมชาติ. ทดสอบ Enter/Space และการ submit โดยไม่ reload.
+
+References: [Technology baseline](../../docs/Technology-Baseline.md) · [jQuery 4.1.0 release](https://blog.jquery.com/2026/11/17/jquery-4-1-0-and-3-8-0-released-passing-the-torch/) · [ECMA-262](https://262.ecma-international.org/) · [HTML Living Standard](https://html.spec.whatwg.org/).
