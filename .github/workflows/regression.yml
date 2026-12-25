@@ -1,0 +1,26 @@
+name: Regression checks (review only)
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: ['release/v1.1.0-technology-refresh']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  static-and-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Static and syntax checks
+        run: python3 tests/static_checks.py
+      - name: Install pinned test dependencies
+        run: npm install --no-package-lock
+      - name: Install browsers
+        run: npx playwright install --with-deps chromium firefox webkit
+      - name: Run browser regression suite
+        run: npm test
