@@ -4,7 +4,7 @@
 $(function () {
     // ข้อมูลจำลองแทน records ที่ปกติจะมาจาก MySQL ผ่าน PHP API
     let employees = [
-        { id: 'EMP-001', name: 'Phumin Decoknoi', department: 'HR', status: 'Active' },
+        { id: 'EMP-001', name: 'Demo Employee', department: 'HR', status: 'Active' },
         { id: 'EMP-002', name: 'Audit Specialist', department: 'Audit', status: 'Active' },
         { id: 'EMP-003', name: 'Compliance Officer', department: 'Compliance', status: 'Inactive' },
         { id: 'EMP-004', name: 'IT Support', department: 'IT', status: 'Active' }
@@ -66,7 +66,7 @@ $(function () {
     // ใช้ event delegation เพราะปุ่มในตารางถูกสร้างแบบ dynamic
     $('#employeeTable').on('click', '[data-action="toggle"]', function () {
         // อ่าน id จาก data attribute ของปุ่ม
-        const id = $(this).data('id');
+        const id = $(this).attr('data-id');
 
         // เปลี่ยนสถานะ Active/Inactive
         employees = employees.map(function (employee) {
@@ -86,7 +86,7 @@ $(function () {
 
     // ลบ record ด้วย event delegation
     $('#employeeTable').on('click', '[data-action="delete"]', function () {
-        const id = $(this).data('id');
+        const id = $(this).attr('data-id');
 
         // กรอง record ที่ไม่ใช่ id ที่ต้องการลบ
         employees = employees.filter(function (employee) {

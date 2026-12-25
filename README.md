@@ -13,7 +13,7 @@ See [Technology Baseline](docs/Technology-Baseline.md) and [Regression Testing](
 
 ![MIT License](https://img.shields.io/badge/License-MIT-green.svg)
 ![jQuery](https://img.shields.io/badge/jQuery-4.1.0-blue.svg)
-![JavaScript](https://img.shields.io/badge/JavaScript-Modern-yellow.svg)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES2026-yellow.svg)
 ![HTML Living Standard](https://img.shields.io/badge/HTML-Living%20Standard-orange.svg)
 ![CSS3](https://img.shields.io/badge/CSS3-Responsive-1572B6.svg)
 ![Course](https://img.shields.io/badge/Course-20%20Modules-purple.svg)
