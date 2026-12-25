@@ -179,3 +179,11 @@ form.addEventListener("submit", function (event) {
 ## 11. Key Takeaway
 
 > Form Validation ที่ดีต้องช่วยผู้ใช้กรอกข้อมูลได้ถูกต้อง ลดความผิดพลาด และยังต้องไม่ละเลยความปลอดภัยของระบบฝั่ง Server
+
+---
+
+## Technology Refresh v1.1.0 (2026-12-25)
+
+ใช้ native constraint validation (`required`, `type="email"`, `checkValidity()`) ร่วมกับข้อความ error ที่สัมพันธ์กับ field ผ่าน `aria-describedby`; `novalidate` ใช้เฉพาะเมื่อจัดการ validation เองครบถ้วน. jQuery 4.1.0 เพิ่มการ serialize form-associated custom elements; ทดสอบ plugin/custom element ตาม browser ที่รองรับ. `.serialize()` ไม่รวม unchecked checkbox, disabled controls และ file content; file upload ใช้ FormData. Server-side validation ยังจำเป็น.
+
+References: [Technology baseline](../../docs/Technology-Baseline.md) · [jQuery 4.1.0 release](https://blog.jquery.com/2026/11/17/jquery-4-1-0-and-3-8-0-released-passing-the-torch/) · [ECMA-262](https://262.ecma-international.org/) · [HTML Living Standard](https://html.spec.whatwg.org/).

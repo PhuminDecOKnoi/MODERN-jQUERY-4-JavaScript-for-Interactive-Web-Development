@@ -181,3 +181,11 @@ Each feature should include:
 ## Key Takeaway
 
 > Modern web developers should understand both jQuery and Vanilla JavaScript. The goal is not to defend one tool, but to choose the right tool for the right system.
+
+---
+
+## Technology Refresh v1.1.0 (2026-12-25)
+
+เปรียบเทียบตาม semantics ไม่ใช่แค่ความสั้น: jQuery collection อาจมีหลาย element, native querySelector คืน element เดียว; jQuery `.text()` getter รวมข้อความ collection, native `.textContent` อ่าน node เดียว. `fetch` ต้องตรวจ `response.ok`; `.ajax` แยก HTTP failure. ES2026 APIs ใช้ feature detection ก่อนนำไปใช้; DOM, Fetch, HTML เป็น Web Standards แยกจาก ECMA-262. Lab: ทดสอบ zero/one/multiple matched elements.
+
+References: [Technology baseline](../../docs/Technology-Baseline.md) · [jQuery 4.1.0 release](https://blog.jquery.com/2026/11/17/jquery-4-1-0-and-3-8-0-released-passing-the-torch/) · [ECMA-262](https://262.ecma-international.org/) · [HTML Living Standard](https://html.spec.whatwg.org/).

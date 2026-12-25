@@ -64,7 +64,7 @@ Examples:
 
 ```html
 <!-- 1. Load jQuery first -->
-<script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+<script src="https://code.jquery.com/jquery-4.1.0.min.js"></script>
 
 <!-- 2. Load plugin after jQuery -->
 <script src="plugin.js"></script>
@@ -176,3 +176,11 @@ This lesson is a good place to explain software reuse. Learners should understan
 ## Summary
 
 jQuery plugins can still be valuable for real-world applications, especially when maintaining existing systems. However, every plugin should be evaluated for maintenance, security, compatibility, accessibility, and license clarity.
+
+---
+
+## Technology Refresh v1.1.0 (2026-12-25)
+
+ก่อนติดตั้ง plugin ให้ตรวจ version/support matrix, license, dependencies, keyboard accessibility และ XSS. การใช้ jQuery 4.1.0 ไม่ได้รับประกันว่า plugin ที่รองรับ 3.x จะทำงาน. ทดสอบบน branch แยก; อย่าเปิดใช้ Migrate เป็นวิธีแก้ถาวร. ใช้ native dialog/HTML controls เมื่อเพียงพอ.
+
+References: [Technology baseline](../../docs/Technology-Baseline.md) · [jQuery 4.1.0 release](https://blog.jquery.com/2026/11/17/jquery-4-1-0-and-3-8-0-released-passing-the-torch/) · [ECMA-262](https://262.ecma-international.org/) · [HTML Living Standard](https://html.spec.whatwg.org/).
