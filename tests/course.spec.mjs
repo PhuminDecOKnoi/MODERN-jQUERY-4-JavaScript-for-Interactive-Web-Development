@@ -98,7 +98,7 @@ test('CRUD add duplicate toggle delete, numeric ID and safe text', async ({page}
   const submit = page.locator('#employeeForm button[type=submit]');
   await fill(); await submit.click();
   await expect(page.locator('#totalEmployees')).toHaveText('5');
-  const row = page.locator('#employeeTable tr').filter({has:page.locator('td').getByText('123',{exact:true})});
+  const row = page.locator('#employeeTable tr').filter({has:page.getByRole('cell',{name:'123',exact:true})});
   await expect(row).toHaveCount(1);
   await expect(row).toContainText('<img src=x onerror=alert(1)>');
   await expect(row.locator('img')).toHaveCount(0);

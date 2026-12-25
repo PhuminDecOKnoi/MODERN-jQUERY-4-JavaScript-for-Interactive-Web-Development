@@ -10,7 +10,7 @@ npx playwright install chromium firefox webkit
 npm test
 ```
 
-CI uses the same commands on Ubuntu. The browser suite serves the repository over HTTP (not file://), loads the real pinned jQuery CDN and tests Chromium, Firefox and WebKit. CDN/network failures are reported as failures, not silently stubbed. These are functional smoke/regression checks, not full HTML conformance, security penetration, or accessibility certification.
+CI pins Ubuntu 24.04 to the supported OS for Playwright 1.56.1; the first run on ubuntu-latest (26.04) passed static checks but could not install browsers. CI uses the same commands on the pinned runner. The browser suite serves the repository over HTTP (not file://), loads the real pinned jQuery CDN and tests Chromium, Firefox and WebKit. CDN/network failures are reported as failures, not silently stubbed. These are functional smoke/regression checks, not full HTML conformance, security penetration, or accessibility certification.
 
 | Target | Assertions |
 |---|---|
